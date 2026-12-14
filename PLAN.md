@@ -14,8 +14,8 @@
 
 | 堂 | 主題 | 在哪裡 | 狀態 |
 |---|---|---|---|
-| 1 | Git | 共用課程（Notion），不在這個 repo | 不變 |
-| 2 | VS Code + C++ 補充（+ Eurobot 介紹） | 共用課程（Notion） | 不變 |
+| 1 | VS Code + C++ 補充（+ Eurobot 介紹） | 共用課程（Notion） | 不變 |
+| 2 | Git | 共用課程（Notion），不在這個 repo | 不變 |
 | 3 | OOP | Notion | 不變 |
 | 4 | Docker & ROS 2 基本 | Docker 課在 Notion；ROS 2 部分是 **第 1 章** | 第 1 章完成 |
 | 5 | Publisher & Subscriber | **第 2 章** Topic | 完成 |
@@ -72,6 +72,26 @@ Git、VS Code + C++ 也給不做 ROS 的社員上，所以不在這裡，內容�
 | ROS2 tools：用程式讀 bag | 第 7 章，延伸閱讀 |
 | 作業及小專題 | 作業頁 |
 
+### 去年補充的段落（A–J）
+
+去年另外補寫、貼進 Notion 的段落（[ROS 2 Tutorial Additions](https://claude.ai/artifact/5zmfRyuBbGNqxdTpf653dt)，講師如果不熟要先學會！
+(或是有東西想刪掉可以提)
+
+| 段落 | 去年貼在 | 今年 | 狀態 |
+|---|---|---|---|
+| A. QoS | Topic | 第 2 章 | 完成（`qos_demo`） |
+| B. 在 callback 裡呼叫 service | Service 通訊 | 第 3 章 | 完成（`slow_server`、`blocking_client`、`async_client`，附圖） |
+| C. Python Action Client | Action 通訊 | 第 4 章 | 未搬 |
+| D. use_sim_time 與 /clock | Parameter | 第 5 章 | 未搬 |
+| E. Include 其他 launch 檔並傳遞參數 | Launch | 第 5 章 | 未搬 |
+| F. Executor 與 Callback Group | Service 通訊 | 第 3 章 | 完成（`groups_client`，附圖） |
+| G. 除錯常用指令 | ROS2 tools | 第 7 章 | 未搬 |
+| H. 用程式讀 bag | ROS2 tools | 第 7 章，延伸閱讀 | 未搬 |
+| I. 社團慣例：檔名與參數檔 | （沒貼進 Notion） | 不放 | |
+| J. `.msg` 檔的格式：欄位與常數 | Topic | 第 4 章 | 未搬 |
+
+搬的時候，程式要像第 2、3 章一樣放進該章的 package（現成的示範程式，沒有 `TODO`），註解改成英文，輸出重新實際跑一次。
+
 ## 4. 第 2、3 章和去年的差別
 
 ### 兩章都一樣的改變
@@ -79,8 +99,8 @@ Git、VS Code + C++ 也給不做 ROS 的社員上，所以不在這裡，內容�
 | | 去年 | 今年 |
 |---|---|---|
 | package | 自己用 `ros2 pkg create` 建 | 已經建好在 `tutorial_ws/src/`（第 1 章第 2 部分會教怎麼自己建） |
-| 程式 | 從頁面複製整份程式 | 檔案已經寫好一部分，自己填 `TODO` |
-| 解答 | 就是頁面上的程式 | 放在 `tutorial_ws_solution/`，和題目同路徑，diff 就看得到要寫的部分 |
+| 程式 | 從頁面複製整份程式 | 檔案已經寫好一部分，自己填 `TODO`(上課時邊教邊填) |
+| 解答 | 就是頁面上的程式 | 放在 `tutorial_ws_solution/`，和題目同路徑，git diff 就看得到要寫的部分 |
 | C++ / Python | 分成兩大段，各自從頭講一次 | 同一個步驟用分頁切換 C++ / Python |
 | workspace | `~/ros2_ws` | repo 裡的 `tutorial_ws`（container 裡的 `~/tutorial_ws`） |
 | 頁面上的輸出 | 手動貼上 | 都是真的執行結果；所有程式由 `verify/check_tutorial_ws.sh` 自動編譯、執行 |
@@ -132,7 +152,7 @@ Git、VS Code + C++ 也給不做 ROS 的社員上，所以不在這裡，內容�
 
 ## 7. 待決定
 
-1. **第 4–7 章怎麼做：** 目前只有大綱。先把 Notion 內容直接搬過來（只有中文、程式照 Notion 貼在頁面上），之後再由學弟妹一章一章改成第 1–3 章的格式（`TODO` + 解答 + 雙語）？誰負責哪一章？
-2. **學弟妹的角色：** 當初學者測試教學、開 issue；寫「我踩過的坑」和練習題；偶爾寫新的一章（都透過 pull request）。
-3. **去年的 `Winter-Tutorial`：** 留一句話指到新的 repo，然後 archive？
-4. **指令練習**（第 5 節）：要不要出 ROS 的題目？學生用自己電腦的 Docker 還是 Codespaces？
+1. **去年的 `Winter-Tutorial`：** 留一句話指到新的 repo，然後 archive？
+2. **指令練習**（第 5 節）：要不要出 ROS 的題目？學生用自己電腦的 Docker
+3. 要不要移 docker 到這裡
+4. 分工：去notion的會議記錄
