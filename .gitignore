@@ -1,0 +1,10 @@
+build/
+install/
+log/
+__pycache__/
+notion.zip
+notion_export/
+site/
+*.zip
+.claude/
+CLAUDE.local.md

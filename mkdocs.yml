@@ -1,0 +1,79 @@
+site_name: DIT Robotics ROS 2 Basics
+docs_dir: tutorial_ws/docs
+site_dir: site
+site_url: https://dit-robotics.github.io/ros2-basics/
+strict: true
+exclude_docs: requirements.txt
+
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  font: false                 # system fonts with Noto Sans TC, set in assets/extra.css
+  features:
+    - content.code.copy
+    - content.tabs.link       # picking C++ or Python in one tab group switches all of them
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.highlight
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: Light mode}
+
+extra_css:
+  - assets/extra.css
+
+nav:
+  - Home: index.md
+  - ch01_basics.md
+  - ch02_topic.md
+  - ch03_service.md
+  - ch04_interface.md
+  - ch05_param_launch.md
+  - ch06_tf_rviz.md
+  - ch07_tools.md
+  - homework.md
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: zh-TW
+          name: 繁體中文
+          build: true
+          site_name: DIT Robotics ROS 2 基礎教學
+          nav_translations:
+            Home: 首頁
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      pygments_lang_class: true   # adds language-bash etc., so commands and outputs can be styled apart
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      # Code blocks come from the real files, so the text can't drift from the code.
+      base_path: .   # paths start with tutorial_ws/ or tutorial_ws_solution/
+      check_paths: true

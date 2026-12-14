@@ -1,0 +1,35 @@
+# The students' ROS 2 environment, from the Docker lecture (寒假教學 › Docker 基本觀念).
+# Run in this folder (see docs/ch01_basics.md, 開啟環境):
+#   docker compose up -d --build      start it (the first time downloads the image)
+#   docker compose exec ros2 bash     open a terminal in it (once per terminal)
+#   docker compose stop               stop it; `docker compose start` starts it again
+# Changes from the lecture's file: mounts this repo's tutorial_ws; DISPLAY falls back to
+# host.docker.internal:0.0 (Windows X server); no /d/.Xauthority mount (a path from one
+# Windows machine).
+name: ros2
+services:
+  ros2:
+    build:
+      context: .
+      args:
+        USERNAME: user
+    image: dit/ros2_tutorial:latest
+    container_name: ros2_tutorial
+    stdin_open: true
+    tty: true
+    privileged: true
+    stop_grace_period: 1s
+
+    network_mode: host
+    working_dir: /home/user/tutorial_ws
+    environment:
+      - DISPLAY=${DISPLAY:-host.docker.internal:0.0}
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+      # Mount X11 server
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Direct Rendering Infrastructure
+      - /dev:/dev
+      - ../tutorial_ws:/home/user/tutorial_ws
+    command: bash
