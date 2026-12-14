@@ -129,10 +129,10 @@ Git、VS Code + C++ 也給不做 ROS 的社員上，所以不在這裡，內容�
 
 - **Repo：** 開新的 `DIT-ROBOTICS/ros2-basics`。分支：`main`（給學生的練習）、`solution`（解答）、`dev`（所有的工作，pull request 開到這裡）。怎麼參與寫在 `CONTRIBUTING.md`。
 - **網站：** 每次 `dev` 更新，GitHub Action 自動重新產生網站：https://dit-robotics.github.io/ros2-basics/
-- 去年的 `Winter-Tutorial`：留一句話指到新的 repo，然後 archive。
 
 ## 7. 待決定
 
 1. **第 4–7 章怎麼做：** 目前只有大綱。先把 Notion 內容直接搬過來（只有中文、程式照 Notion 貼在頁面上），之後再由學弟妹一章一章改成第 1–3 章的格式（`TODO` + 解答 + 雙語）？誰負責哪一章？
 2. **學弟妹的角色：** 當初學者測試教學、開 issue；寫「我踩過的坑」和練習題；偶爾寫新的一章（都透過 pull request）。
-3. **指令練習**（第 5 節）：要不要出 ROS 的題目？學生用自己電腦的 Docker 還是 Codespaces？
+3. **去年的 `Winter-Tutorial`：** 留一句話指到新的 repo，然後 archive？
+4. **指令練習**（第 5 節）：要不要出 ROS 的題目？學生用自己電腦的 Docker 還是 Codespaces？
