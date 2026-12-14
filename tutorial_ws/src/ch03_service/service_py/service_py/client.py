@@ -17,21 +17,17 @@ def main():
     rclpy.init()
     node = Node('add_two_ints_client')
     try:
-        # TODO 1: create a client with the same type and name as the server, then wait for the server to appear.
-        #   client = node.create_client(type, 'service_name')
-        #   If the server is not running yet, nobody will answer the request, so wait for it first:
-        #   while not client.wait_for_service(timeout_sec=1.0):
-        #       node.get_logger().info('waiting for service...')
+        client = node.create_client(AddTwoInts, 'add_two_ints')
+        while not client.wait_for_service(timeout_sec=1.0):
+            node.get_logger().info('waiting for service...')
 
-        # TODO 2: create a request with a = 3 and b = 7, send it, wait for the answer, and print it.
-        #   request = AddTwoInts.Request()
-        #   request.a = 3
-        #   request.b = 7
-        #   future = client.call_async(request)          # send the request and get a future
-        #   rclpy.spin_until_future_complete(node, future)  # spin until the answer arrives
-        #   response = future.result()                   # get the response from the future
-        #   Finally, use node.get_logger().info(...) to print '3 + 7 = <response.sum>'
-        pass
+        request = AddTwoInts.Request()
+        request.a = 3
+        request.b = 7
+        future = client.call_async(request)
+        rclpy.spin_until_future_complete(node, future)
+        response = future.result()
+        node.get_logger().info(f'3 + 7 = {response.sum}')
     except KeyboardInterrupt:  # exit cleanly without a traceback if Ctrl+C is pressed while waiting for the server
         pass
     node.destroy_node()

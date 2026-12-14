@@ -24,19 +24,15 @@ public:
     // get_logger() gets this node's logger; RCLCPP_INFO works just like printf
     RCLCPP_INFO(get_logger(), "node started");
 
-    // TODO 1: create a timer that fires every 1 second and calls on_timer().
-    //   timer_ = create_wall_timer(period, callback);
-    //   - write 1s for the period
-    //   - write the callback as a lambda: [this]() { on_timer(); }
-    //   - make sure to store it in timer_: if the timer object is destroyed, the timer stops
+    timer_ = create_wall_timer(1s, [this]() { on_timer(); });
   }
 
 private:
   // Called every time the timer fires
   void on_timer()
   {
-    // TODO 2: increment count_ by 1, then use RCLCPP_INFO to print "hello N" (where N is count_).
-    //   The format specifier for an integer is %d, just like printf
+    count_++;
+    RCLCPP_INFO(get_logger(), "hello %d", count_);
   }
 
   rclcpp::TimerBase::SharedPtr timer_;

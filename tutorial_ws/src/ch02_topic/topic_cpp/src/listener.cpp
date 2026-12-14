@@ -18,18 +18,15 @@ public:
   Listener()
   : Node("listener")
   {
-    // TODO 1: create a subscription with the same type and topic name as talker, and queue size 10.
-    //   subscription_ = create_subscription<type>("topic_name", queue_size, callback);
-    //   Write the callback as a lambda whose parameter is the received message:
-    //     [this](const std_msgs::msg::String & msg) { on_message(msg); }
-    //   A typo in the topic name will not raise an error; you just will not receive anything.
+    subscription_ = create_subscription<std_msgs::msg::String>(
+      "test_topic", 10,
+      [this](const std_msgs::msg::String & msg) { on_message(msg); });
   }
 
 private:
   void on_message(const std_msgs::msg::String & msg)
   {
-    // TODO 2: use RCLCPP_INFO to print "I heard: <contents of msg.data>".
-    (void)msg;  // remove this line after finishing TODO 2 (it only silences the unused variable warning)
+    RCLCPP_INFO(get_logger(), "I heard: %s", msg.data.c_str());
   }
 
   rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscription_;

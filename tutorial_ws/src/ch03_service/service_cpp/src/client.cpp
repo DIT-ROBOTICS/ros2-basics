@@ -22,21 +22,18 @@ int main(int argc, char ** argv)
   rclcpp::init(argc, argv);
   auto node = rclcpp::Node::make_shared("add_two_ints_client");
 
-  // TODO 1: create a client with the same type and name as the server, then wait for the server to appear.
-  //   auto client = node->create_client<type>("service_name");
-  //   If the server is not running yet, nobody will answer the request, so wait for it first:
-  //   while (!client->wait_for_service(1s)) {
-  //     RCLCPP_INFO(node->get_logger(), "waiting for service...");
-  //   }
+  auto client = node->create_client<AddTwoInts>("add_two_ints");
+  while (!client->wait_for_service(1s)) {
+    RCLCPP_INFO(node->get_logger(), "waiting for service...");
+  }
 
-  // TODO 2: create a request with a = 3 and b = 7, send it, wait for the answer, and print it.
-  //   auto request = std::make_shared<AddTwoInts::Request>();
-  //   request->a = 3;
-  //   request->b = 7;
-  //   auto future = client->async_send_request(request);  // send the request and get a future
-  //   rclcpp::spin_until_future_complete(node, future);    // spin until the answer arrives
-  //   auto response = future.get();                        // get the response from the future
-  //   Finally, use RCLCPP_INFO to print "3 + 7 = <response->sum>" (use %ld as the format specifier)
+  auto request = std::make_shared<AddTwoInts::Request>();
+  request->a = 3;
+  request->b = 7;
+  auto future = client->async_send_request(request);
+  rclcpp::spin_until_future_complete(node, future);
+  auto response = future.get();
+  RCLCPP_INFO(node->get_logger(), "3 + 7 = %ld", response->sum);
 
   rclcpp::shutdown();
   return 0;

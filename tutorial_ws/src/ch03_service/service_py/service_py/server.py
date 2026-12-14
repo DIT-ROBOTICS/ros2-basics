@@ -22,17 +22,15 @@ class Server(Node):
     def __init__(self):
         super().__init__('add_two_ints_server')
 
-        # TODO 1: create a service with type AddTwoInts, name 'add_two_ints', and callback self.on_request.
-        #   self.service = self.create_service(type, 'service_name', callback)
+        self.service = self.create_service(AddTwoInts, 'add_two_ints', self.on_request)
 
         self.get_logger().info('ready')
 
     # Called by spin for each incoming request.
     # Fill in the answer in response and return it; it will be sent back to the client.
     def on_request(self, request, response):
-        # TODO 2: put a + b into response, then print 'a + b = sum'.
-        #   response.sum = request.a + request.b
-        #   self.get_logger().info(f'...')
+        response.sum = request.a + request.b
+        self.get_logger().info(f'{request.a} + {request.b} = {response.sum}')
         return response
 
 

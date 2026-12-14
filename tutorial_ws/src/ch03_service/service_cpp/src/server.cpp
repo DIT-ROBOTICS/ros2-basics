@@ -26,11 +26,10 @@ public:
   Server()
   : Node("add_two_ints_server")
   {
-    // TODO 1: create a service with type AddTwoInts and name "add_two_ints".
-    //   service_ = create_service<type>("service_name", callback);
-    //   Write the callback as a lambda taking the incoming request and the response to fill in:
-    //     [this](const std::shared_ptr<AddTwoInts::Request> request,
-    //            std::shared_ptr<AddTwoInts::Response> response) { on_request(request, response); }
+    service_ = create_service<AddTwoInts>(
+      "add_two_ints",
+      [this](const std::shared_ptr<AddTwoInts::Request> request,
+      std::shared_ptr<AddTwoInts::Response> response) { on_request(request, response); });
 
     RCLCPP_INFO(get_logger(), "ready");
   }
@@ -42,11 +41,8 @@ private:
     const std::shared_ptr<AddTwoInts::Request> request,
     std::shared_ptr<AddTwoInts::Response> response)
   {
-    // TODO 2: put a + b into response, then use RCLCPP_INFO to print "a + b = sum".
-    //   response->sum = request->a + request->b;
-    //   int64 is int64_t in C++; use %ld to format it
-    (void)request;   // remove these two lines after finishing TODO 2 (they only silence unused variable warnings)
-    (void)response;
+    response->sum = request->a + request->b;
+    RCLCPP_INFO(get_logger(), "%ld + %ld = %ld", request->a, request->b, response->sum);
   }
 
   rclcpp::Service<AddTwoInts>::SharedPtr service_;

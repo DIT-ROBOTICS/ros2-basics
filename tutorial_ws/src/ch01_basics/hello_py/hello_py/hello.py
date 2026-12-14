@@ -18,15 +18,12 @@ class Hello(Node):
         self.get_logger().info('node started')  # this node's logger, used to print messages
         self.count = 0
 
-        # TODO 1: create a timer that fires every 1 second and calls self.on_timer.
-        #   self.create_timer(period_sec, callback)
-        #   - pass the function name self.on_timer without parentheses (adding () would call it immediately)
+        self.create_timer(1.0, self.on_timer)
 
     # Called every time the timer fires
     def on_timer(self):
-        # TODO 2: increment self.count by 1, then print "hello N" (where N is self.count).
-        #   self.get_logger().info(f'hello {self.count}')
-        pass
+        self.count += 1
+        self.get_logger().info(f'hello {self.count}')
 
 
 def main():

@@ -13,26 +13,21 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String  # message type: std_msgs/msg/String
 
-
 class Talker(Node):
     def __init__(self):
         super().__init__('talker')
         self.count = 0
 
-        # TODO 1: create a publisher with type String, topic name 'test_topic', and queue size 10.
-        #   self.publisher = self.create_publisher(type, 'topic_name', queue_size)
-        #   queue_size: max number of messages to buffer if the network falls behind; older ones are dropped.
+        self.publisher = self.create_publisher(String, 'test_topic', 10)
 
         self.create_timer(0.5, self.on_timer)  # timer from Chapter 1
 
     def on_timer(self):
         self.count += 1
-        # TODO 2: create a message, fill in its content, and publish it.
-        #   msg = String()
-        #   msg.data = f'hello {self.count}'
-        #   self.publisher.publish(msg)
-        #   Finally, use self.get_logger().info(...) to log what was sent.
-
+        msg = String()
+        msg.data = f'hello {self.count}'
+        self.publisher.publish(msg)
+        self.get_logger().info(f'sent: {msg.data}')
 
 def main():
     rclpy.init()

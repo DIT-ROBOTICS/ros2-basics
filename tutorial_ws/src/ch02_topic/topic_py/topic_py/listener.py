@@ -16,15 +16,11 @@ class Listener(Node):
     def __init__(self):
         super().__init__('listener')
 
-        # TODO 1: create a subscription with the same type and topic name as talker, and queue size 10.
-        #   self.subscription = self.create_subscription(type, 'topic_name', callback, queue_size)
-        #   Pass self.on_message (without parentheses) as the callback. Note that callback comes before queue_size.
-        #   A typo in the topic name will not raise an error; you just will not receive anything.
+        self.subscription = self.create_subscription(String, 'test_topic', self.on_message, 10)
 
     # Called by spin for each received message, with msg as the message
     def on_message(self, msg):
-        # TODO 2: print "I heard: <contents of msg.data>".
-        pass
+        self.get_logger().info(f'I heard: {msg.data}')
 
 
 def main():

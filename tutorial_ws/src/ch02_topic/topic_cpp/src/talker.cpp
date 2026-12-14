@@ -24,9 +24,7 @@ public:
   Talker()
   : Node("talker")
   {
-    // TODO 1: create a publisher with type std_msgs::msg::String, topic name "test_topic", and queue size 10.
-    //   publisher_ = create_publisher<type>("topic_name", queue_size);
-    //   queue_size: max number of messages to buffer if the network falls behind; older ones are dropped.
+    publisher_ = create_publisher<std_msgs::msg::String>("test_topic", 10);
 
     timer_ = create_wall_timer(500ms, [this]() { on_timer(); });  // timer from Chapter 1
   }
@@ -35,11 +33,10 @@ private:
   void on_timer()
   {
     count_++;
-    // TODO 2: create a message, fill in its content, and publish it.
-    //   std_msgs::msg::String msg;
-    //   msg.data = "hello " + std::to_string(count_);
-    //   publisher_->publish(msg);
-    //   Finally, use RCLCPP_INFO to log what was sent. Use .c_str() to pass std::string to %s.
+    std_msgs::msg::String msg;
+    msg.data = "hello " + std::to_string(count_);
+    publisher_->publish(msg);
+    RCLCPP_INFO(get_logger(), "sent: %s", msg.data.c_str());
   }
 
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr publisher_;
