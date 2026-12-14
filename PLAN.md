@@ -7,7 +7,8 @@
 3. 去年的 Notion 頁面搬到哪裡
 4. 第 2、3 章和去年的差別
 5. 作業的新想法：指令練習
-6. 還要決定的事
+6. 已經決定的
+7. 還要決定的事
 
 ## 1. 課程安排（10 堂）
 
@@ -122,14 +123,16 @@ Git、VS Code + C++ 也給不做 ROS 的社員上，所以不在這裡，內容�
 
 **Demo：** `homework_demo/` 是一個只用 Linux 指令的小練習，7 題：`mkdir -p`、`cp`、`mv`、`ls -a`、`wc`、`grep`、`chmod`。可以在會議上直接試：`cd homework_demo && ./hw`。ROS 的題目可以用同樣的方式加進去。
 
-要討論的：
+要討論的問題放在第 7 節。
 
-1. 要不要出 ROS 的題目？每章出幾題？
-2. 學生在哪裡寫：自己電腦的 Docker，還是 GitHub Codespaces（瀏覽器裡的 VS Code，不用裝環境，但免費額度有限，開 GUI 要另外設定）？
+## 6. 已經決定的
 
-## 6. 待決定
+- **Repo：** 開新的 `DIT-ROBOTICS/ros2-basics`。分支：`main`（給學生的練習）、`solution`（解答）、`dev`（所有的工作，pull request 開到這裡）。怎麼參與寫在 `CONTRIBUTING.md`。
+- **網站：** 每次 `dev` 更新，GitHub Action 自動重新產生網站：https://dit-robotics.github.io/ros2-basics/
+- 去年的 `Winter-Tutorial`：留一句話指到新的 repo，然後 archive。
 
-1. **第 4–7 章怎麼做：** 先把 Notion 內容直接搬過來（只有中文、程式照 Notion 貼在頁面上），之後再由學弟妹一章一章改成第 1–3 章的格式（`TODO` + 解答 + 雙語）？
-2. **Repo：** 改造去年的 `DIT-ROBOTICS/Winter-Tutorial`，還是開一個新的？
-3. **網站發布：** GitHub Action 自動發布，還是手動 build？
-4. **學弟妹的角色：** 當初學者測試教學、開 issue；寫「我踩過的坑」和練習題；偶爾寫新的一章（都透過 pull request）。
+## 7. 待決定
+
+1. **第 4–7 章怎麼做：** 目前只有大綱。先把 Notion 內容直接搬過來（只有中文、程式照 Notion 貼在頁面上），之後再由學弟妹一章一章改成第 1–3 章的格式（`TODO` + 解答 + 雙語）？誰負責哪一章？
+2. **學弟妹的角色：** 當初學者測試教學、開 issue；寫「我踩過的坑」和練習題；偶爾寫新的一章（都透過 pull request）。
+3. **指令練習**（第 5 節）：要不要出 ROS 的題目？學生用自己電腦的 Docker 還是 Codespaces？
