@@ -6,7 +6,9 @@ course plan. A maintainer may keep personal notes in `CLAUDE.local.md` (git-igno
 
 ## Rules for agents
 
-- **Work on `dev`.** Never commit to `main` or `solution` by hand: `verify/release.sh` builds them.
+- **Branches.** Only the maintainer commits to `dev`. Anyone else works on a branch made from `dev`,
+  named `surname/chapter` (see `CONTRIBUTING.md`), and opens a pull request to `dev`. Never commit
+  to `main` or `solution` by hand: `verify/release.sh` builds them.
 - **Evidence.** Don't assume ROS is installed on the host: run everything in Docker. Every output
   on a page comes from a real run (timestamps may be removed); never type one by hand. Before
   stating how something behaves (an error message, what happens without `spin`), test it.

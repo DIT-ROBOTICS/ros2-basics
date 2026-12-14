@@ -6,7 +6,7 @@ This is `dev`, where the DIT Robotics basic ROS 2 tutorial is written. Students 
 |---|---|
 | `main` | The students' exercises: `tutorial_ws/src` with `TODO`s, `docker/`, `homework_demo/`. Built from `dev` by `verify/release.sh`; never edit it by hand |
 | `solution` | `main` with the `TODO`s filled in, also built by `verify/release.sh` |
-| `dev` | Everything: code, solutions, the docs pages, checks, plans. **Open pull requests against `dev`.** |
+| `dev` | Everything: code, solutions, the docs pages, checks, plans. Only the maintainer pushes here: make your own branch from `dev` (`surname/chapter`, e.g. `lin/ch04_interface`) and **open a pull request against `dev`.** |
 
 The docs site (https://dit-robotics.github.io/ros2-basics/) is built from `dev` by
 `.github/workflows/docs.yml`.

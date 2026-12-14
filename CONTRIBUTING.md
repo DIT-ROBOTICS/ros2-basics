@@ -12,11 +12,23 @@
 
 網站（https://dit-robotics.github.io/ros2-basics/）在 `dev` 每次更新時自動重新產生。
 
-## 可以幫忙的事
+### 開自己的分支
 
-- 當成初學者照著教學做一遍，卡住或看不懂的地方開 issue。
-- 寫「我踩過的坑」和練習題。
-- 寫新的一章，或把還只有大綱的章節補完（第 4–7 章）。
+- **`dev` 只由維護者管理。** 不要直接 push 到 `dev`，改動都要經過 pull request，由維護者 merge。
+- **從 `dev` 開分支：**
+
+    ```bash
+    git switch dev
+    git pull
+    git switch -c lin/ch04_interface
+    ```
+
+- **分支名稱：`姓氏英文/章節名稱`**，全部小寫。章節名稱用網站頁面的檔名（不含 `.md`），例如：
+    - `lin/ch04_interface`
+    - `chen/ch05_param_launch`
+    - `wang/homework`
+- 做完後 push 你的分支，開 pull request 到 `dev`。
+
 
 ## 資料夾
 
