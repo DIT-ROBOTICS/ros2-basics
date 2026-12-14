@@ -50,11 +50,40 @@ ROS 2 有三種主要的傳法，接下來幾章會一個一個學：
 
     你可能會在網路上或社團舊資料裡看到 ROS 1（例如 `rosrun`、`catkin_make`）。ROS 1 和 ROS 2 是兩套不同的系統，指令和程式寫法都不一樣，不能混用。這份教學全部用 ROS 2 Humble。
 
+## 開啟環境
+
+ROS 2 裝在一個 Docker container 裡（Docker 課教過）。這份教學的 `docker/` 資料夾就是 Docker 課的 Dockerfile 和 docker-compose，你只要照下面做。
+
+下面的指令在你電腦的 terminal 打：Windows 用 PowerShell，macOS、Linux 用 Terminal。
+
+第一次：下載教學的檔案，再建立並啟動 container（會下載 ROS 2 的 image，要等一段時間）：
+
+```bash
+git clone https://github.com/DIT-ROBOTICS/ros2-basics.git
+cd ros2-basics/docker
+docker compose up -d --build
+```
+
+每次要開一個 terminal，都在 `ros2-basics/docker` 資料夾裡執行：
+
+```bash
+docker compose exec ros2 bash
+```
+
+進去之後就在 container 裡的 `~/tutorial_ws`，ROS 2 也已經設定好了。這個資料夾就是你電腦上的 `ros2-basics/tutorial_ws`：在 VS Code 打開它改檔案，container 裡馬上看得到。
+
+用完後停掉 container，下次再開：
+
+```bash
+docker compose stop    # 停掉
+docker compose start   # 下次再開，不用重新下載
+```
+
 ## Terminal 基本
 
 **terminal**（終端機）是一個打字下指令的視窗。這份教學幾乎每一步都在 terminal 裡做。
 
-terminal 裡負責讀懂並執行你的指令的程式叫 **shell**，Ubuntu 和 container 裡用的是 **bash**。打完一行指令按 Enter，bash 就執行它。
+terminal 裡負責讀懂並執行你的指令的程式叫 **shell**。Windows 的 PowerShell 是一種 shell；`docker compose exec ros2 bash` 進到的 container 裡用的是 Linux 的 **bash**。這一節和之後的指令都在 container 的 bash 裡打。打完一行指令按 Enter，bash 就執行它。
 
 一行指令由空格分成幾段：
 
@@ -91,33 +120,6 @@ ls -la ~/tutorial_ws
 | Ctrl+C | 結束正在執行的程式 |
 | Ctrl+Z | **暫停**程式，不是結束：它還在背景佔著。用 `jobs` 看，`kill %1` 結束第 1 個 |
 | `ps`、`kill <PID>` | 列出正在執行的程式和它的編號（PID），再用編號結束它 |
-
-## 開啟環境
-
-ROS 2 裝在一個 Docker container 裡（Docker 課教過）。這份教學的 `docker/` 資料夾就是 Docker 課的 Dockerfile 和 docker-compose，你只要照下面做。
-
-第一次：下載教學的檔案，再建立並啟動 container（會下載 ROS 2 的 image，要等一段時間）：
-
-```bash
-git clone https://github.com/DIT-ROBOTICS/ros2-basics.git
-cd ros2-basics/docker
-docker compose up -d --build
-```
-
-每次要開一個 terminal，都在 `ros2-basics/docker` 資料夾裡執行：
-
-```bash
-docker compose exec ros2 bash
-```
-
-進去之後就在 container 裡的 `~/tutorial_ws`，ROS 2 也已經設定好了。這個資料夾就是你電腦上的 `ros2-basics/tutorial_ws`：在 VS Code 打開它改檔案，container 裡馬上看得到。
-
-用完後停掉 container，下次再開：
-
-```bash
-docker compose stop    # 停掉
-docker compose start   # 下次再開，不用重新下載
-```
 
 ## 第 1 部分：第一個 node
 

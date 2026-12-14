@@ -50,11 +50,40 @@ This chapter doesn't pass any data yet: you write one node that runs on its own.
 
     Online, or in older club notes, you may find ROS 1 (for example `rosrun`, `catkin_make`). ROS 1 and ROS 2 are two different systems with different commands and code, so don't mix them. This tutorial uses ROS 2 Humble throughout.
 
+## Open the environment
+
+ROS 2 is installed in a Docker container (covered in the Docker lecture). This tutorial's `docker/` folder holds the Dockerfile and docker-compose file from the Docker lecture; just follow these steps.
+
+Type the commands below in your computer's terminal: PowerShell on Windows, Terminal on macOS or Linux.
+
+The first time: download the tutorial's files, then create and start the container (this downloads the ROS 2 image, so it takes a while):
+
+```bash
+git clone https://github.com/DIT-ROBOTICS/ros2-basics.git
+cd ros2-basics/docker
+docker compose up -d --build
+```
+
+Each time you need a terminal, run this in the `ros2-basics/docker` folder:
+
+```bash
+docker compose exec ros2 bash
+```
+
+You're now in `~/tutorial_ws` inside the container, with ROS 2 already set up. This folder is `ros2-basics/tutorial_ws` on your computer: open it in VS Code to edit files, and the container sees the changes right away.
+
+When you're done, stop the container, and start it again next time:
+
+```bash
+docker compose stop    # stop it
+docker compose start   # start it again next time, no new download
+```
+
 ## Terminal basics
 
 The **terminal** is a window where you type commands. Almost every step of this tutorial happens in one.
 
-The program in the terminal that reads and runs your commands is the **shell**; Ubuntu and the container use **bash**. Type a line and press Enter, and bash runs it.
+The program in the terminal that reads and runs your commands is the **shell**. PowerShell on Windows is one shell; inside the container you entered with `docker compose exec ros2 bash`, the shell is Linux's **bash**. Type the commands in this section, and in the rest of the tutorial, in the container's bash. Type a command and press Enter, and bash runs it.
 
 Spaces split a command line into parts:
 
@@ -91,33 +120,6 @@ Options and arguments together are the command's **args**. Put a space between t
 | Ctrl+C | Stops the running program |
 | Ctrl+Z | **Pauses** the program, it doesn't stop it: it stays in the background. See it with `jobs`, stop it with `kill %1` |
 | `ps`, `kill <PID>` | Lists running programs with their number (PID); then stop one by its number |
-
-## Open the environment
-
-ROS 2 is installed in a Docker container (covered in the Docker lecture). This tutorial's `docker/` folder holds the Dockerfile and docker-compose file from the Docker lecture; just follow these steps.
-
-The first time: download the tutorial's files, then create and start the container (this downloads the ROS 2 image, so it takes a while):
-
-```bash
-git clone https://github.com/DIT-ROBOTICS/ros2-basics.git
-cd ros2-basics/docker
-docker compose up -d --build
-```
-
-Each time you need a terminal, run this in the `ros2-basics/docker` folder:
-
-```bash
-docker compose exec ros2 bash
-```
-
-You're now in `~/tutorial_ws` inside the container, with ROS 2 already set up. This folder is `ros2-basics/tutorial_ws` on your computer: open it in VS Code to edit files, and the container sees the changes right away.
-
-When you're done, stop the container, and start it again next time:
-
-```bash
-docker compose stop    # stop it
-docker compose start   # start it again next time, no new download
-```
 
 ## Part 1: Your first node
 
