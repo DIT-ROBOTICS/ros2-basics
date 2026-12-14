@@ -1,0 +1,161 @@
+#!/bin/bash
+# Terminal exercises. Usage:
+#   ./hw                 list the tasks and your progress
+#   ./hw start N         set up task N and show what to do (again = just show it)
+#   ./hw reset N         start task N over, with new files and a new code
+#   ./hw reset           start everything over: delete all task folders and progress
+#   ./hw hint N          show the next hint for task N
+#   ./hw check N [ans]   check task N (some tasks need your answer)
+# Each task happens in its own folder, taskN/. From inside it, run ../hw ...
+# Starting a task deletes the other tasks' folders.
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+STATE="$ROOT/.state"
+mkdir -p "$STATE"
+N_TASKS=7
+
+# ---------- tasks: title, description, setup, hints, check ----------
+
+title_1="建立多層資料夾"
+desc_1="在 task1/ 裡，用「一個」指令建立資料夾 ws/src/my_pkg/launch（中間的資料夾都還不存在）。"
+setup_1() { :; }
+hints_1=("一層一層建很慢。mkdir 有一個選項，可以把中間缺的資料夾一起建出來。"
+         "用 man mkdir 或 mkdir --help 找找看 parents 這個字。"
+         "cd task1 之後：mkdir -p ws/src/my_pkg/launch")
+check_1() { [ -d "$ROOT/task1/ws/src/my_pkg/launch" ]; }
+
+title_2="複製檔案"
+desc_2="把 task2/config.yaml 複製一份到 task2/backup/ 資料夾裡（原本的檔案要留著）。"
+setup_2() { mkdir -p backup; printf 'robot_name: dit\nmax_speed: %s.0\n' "$((RANDOM % 5 + 1))" > config.yaml; }
+hints_2=("複製是 copy，指令名稱是它的縮寫。"
+         "格式是：cp 來源 目的地。目的地可以是一個資料夾。"
+         "cd task2 之後：cp config.yaml backup/")
+check_2() { [ -f "$ROOT/task2/config.yaml" ] && cmp -s "$ROOT/task2/config.yaml" "$ROOT/task2/backup/config.yaml"; }
+
+title_3="改檔名"
+desc_3="把 task3/draft.txt 改名成 task3/final.txt。"
+setup_3() { echo "my final answer" > draft.txt; }
+hints_3=("Linux 沒有專門的「改名」指令：改名就是把檔案「移動」到新名字。"
+         "移動是 move，指令名稱是它的縮寫。格式是：mv 舊名 新名"
+         "cd task3 之後：mv draft.txt final.txt")
+check_3() { [ ! -e "$ROOT/task3/draft.txt" ] && [ "$(cat "$ROOT/task3/final.txt" 2>/dev/null)" = "my final answer" ]; }
+
+title_4="找出隱藏檔"
+desc_4="task4/maze/ 裡某個資料夾藏著一個隱藏檔。找到它，把裡面的密碼交給 ./hw check 4 <密碼>。"
+setup_4() {
+  for a in north south east west; do for b in left right; do mkdir -p "maze/$a/$b"; echo "not here" > "maze/$a/$b/note.txt"; done; done
+  local dirs=(north south east west) sides=(left right)
+  echo "$1" > "maze/${dirs[RANDOM % 4]}/${sides[RANDOM % 2]}/.secret"
+}
+hints_4=("名字以 . 開頭的檔案是隱藏檔，平常的 ls 看不到。"
+         "ls 加上 -a 會連隱藏檔一起列出來。一個一個資料夾 cd 進去看，或用 ls -a maze/*/* 一次看全部。"
+         "找到 .secret 之後，用 cat 印出裡面的內容。")
+check_4() { [ "$2" = "$1" ]; }
+
+title_5="數行數"
+desc_5="task5/data.csv 有幾行？用指令數，不要用眼睛數。答案交給 ./hw check 5 <行數>。"
+setup_5() { for i in $(seq 1 "$1"); do echo "$i,$((i * 7 % 13))"; done > data.csv; }
+hints_5=("有一個指令專門數字數和行數：word count。"
+         "wc 加上 -l 只數行數（l 是 lines）。"
+         "cd task5 之後：wc -l data.csv")
+check_5() { [ "$2" = "$1" ]; }
+
+title_6="在很多檔案裡找字"
+desc_6="task6/logs/ 裡有 50 個 log 檔，其中一個有一行 CODE=...。找出密碼，交給 ./hw check 6 <密碼>。"
+setup_6() {
+  mkdir -p logs; local lucky=$((RANDOM % 50 + 1))
+  for i in $(seq -w 1 50); do
+    for j in 1 2 3 4 5; do echo "[INFO] step $j finished"; done > "logs/log_$i.txt"
+    [ "$((10#$i))" -eq "$lucky" ] && echo "[WARN] CODE=$1" >> "logs/log_$i.txt"
+  done
+}
+hints_6=("一個一個 cat 打開太慢了。有個指令可以在檔案裡找某個字。"
+         "grep 字 檔案 會印出有那個字的行。加上 -r 可以找整個資料夾。"
+         "cd task6 之後：grep -r CODE logs")
+check_6() { [ "$2" = "$1" ]; }
+
+title_7="讓腳本可以執行"
+desc_7="task7/run.sh 是一個腳本，但現在不能執行。讓它可以執行，執行它，把它印出的密碼交給 ./hw check 7 <密碼>。"
+setup_7() { printf '#!/bin/bash\necho "your code is %s"\n' "$1" > run.sh; chmod -x run.sh; }
+hints_7=("先試試 ./run.sh，看看錯誤訊息是什麼。ls -l 可以看檔案的權限。"
+         "Permission denied 表示檔案沒有「執行」權限 (x)。chmod 可以改權限。"
+         "cd task7 之後：chmod +x run.sh，再 ./run.sh")
+check_7() { [ -x "$ROOT/task7/run.sh" ] && [ "$2" = "$1" ]; }
+
+# ---------- commands ----------
+
+valid() { [[ "$1" =~ ^[0-9]+$ ]] && [ "$1" -ge 1 ] && [ "$1" -le "$N_TASKS" ]; }
+need_task() { valid "$1" || { echo "用法：./hw $2 <題號 1-$N_TASKS>"; exit 1; }; }
+status() {
+  if [ -f "$STATE/done_$1" ]; then echo "✅"
+  elif [ -f "$STATE/answer_$1" ]; then echo "▶ "
+  else echo "· "; fi
+}
+
+case "$1" in
+  ""|list)
+    echo "Terminal 練習（./hw start N 開始一題）"
+    for n in $(seq 1 $N_TASKS); do t="title_$n"; echo "  $(status "$n") $n. ${!t}"; done
+    echo "✅ 完成   ▶ 進行中   · 還沒開始" ;;
+  reset)
+    if [ -z "$2" ] || [ "$2" = all ]; then
+      rm -rf "$STATE" "$ROOT"/task[0-9]*
+      echo "全部重來：所有題目的資料夾和進度都清掉了。"
+      case "$PWD/" in "$ROOT/task"*) echo "你剛剛所在的資料夾被清掉了，先執行：cd $ROOT" ;; esac
+      exit 0
+    fi
+    ;&
+  start)
+    need_task "$2" "$1"; n=$2
+    t="title_$n"; d="desc_$n"
+    if [ "$1" = start ] && [ -f "$STATE/answer_$n" ] && [ -d "$ROOT/task$n" ]; then
+      echo "第 $n 題：${!t}（已經開始了，檔案都還在）"; echo; echo "  ${!d}"; echo
+      echo "卡住了：./hw hint $n    做完了：./hw check $n    要整題重來：./hw reset $n"
+      exit 0
+    fi
+    # Clean up the other tasks' folders (finished tasks stay marked as done).
+    for m in $(seq 1 $N_TASKS); do
+      if [ "$m" != "$n" ] && [ -d "$ROOT/task$m" ]; then
+        case "$PWD/" in "$ROOT/task$m/"*) left_cwd=1 ;; esac
+        rm -rf "$ROOT/task$m" "$STATE/answer_$m" "$STATE/hint_$m"
+        echo "（已清掉 task$m/）"
+      fi
+    done
+    rm -rf "$ROOT/task$n" "$STATE/done_$n" "$STATE/hint_$n"
+    mkdir -p "$ROOT/task$n"
+    ans=$(head -c 3 /dev/urandom | od -An -tx1 | tr -d ' \n')
+    [ "$n" = 5 ] && ans=$((RANDOM % 900 + 100))
+    echo "$ans" > "$STATE/answer_$n"
+    (cd "$ROOT/task$n" && "setup_$n" "$ans")
+    echo "第 $n 題：${!t}"; echo; echo "  ${!d}"; echo
+    echo "卡住了：./hw hint $n    做完了：./hw check $n"
+    [ -n "$left_cwd" ] && echo "你剛剛所在的資料夾被清掉了，先執行：cd $ROOT"
+    true ;;
+  hint)
+    need_task "$2" hint; n=$2
+    [ -f "$STATE/answer_$n" ] || { echo "先執行 ./hw start $n"; exit 1; }
+    level=$(cat "$STATE/hint_$n" 2>/dev/null || echo 0)
+    eval "hints=(\"\${hints_$n[@]}\")"
+    if [ "$level" -ge "${#hints[@]}" ]; then
+      echo "沒有更多提示了。最後一個提示："; level=$(( ${#hints[@]} - 1 ))
+    else
+      echo "$level" | awk '{print $1+1}' > "$STATE/hint_$n"
+    fi
+    echo "提示 $((level + 1))/${#hints[@]}：${hints[$level]}" ;;
+  check)
+    need_task "$2" check; n=$2
+    [ -f "$STATE/answer_$n" ] || { echo "先執行 ./hw start $n"; exit 1; }
+    if "check_$n" "$(cat "$STATE/answer_$n")" "$3"; then
+      touch "$STATE/done_$n"; echo "✅ 第 $n 題完成！"
+      [ "$n" -lt "$N_TASKS" ] && echo "下一題：./hw start $((n + 1))"
+    else
+      echo "❌ 還沒對。再試試，或看提示：./hw hint $n"; exit 1
+    fi ;;
+  *)
+    echo "用法："
+    echo "  ./hw                 列出題目和進度"
+    echo "  ./hw start N         開始第 N 題（已經開始的話，只會再顯示題目）"
+    echo "  ./hw reset N         第 N 題整題重來（新的檔案、新的密碼）"
+    echo "  ./hw reset           全部重來：清掉所有題目的資料夾和進度"
+    echo "  ./hw hint N          看第 N 題的下一個提示"
+    echo "  ./hw check N [答案]  檢查第 N 題" ;;
+esac
